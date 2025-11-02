@@ -4,33 +4,33 @@ import (
 	"errors"
 )
 
-type commonError struct {
+type CommonError struct {
 	msg  string
 	code Code
 }
 
-func NewError(msg string, code Code) *commonError {
-	return &commonError{msg, code}
+func NewError(msg string, code Code) *CommonError {
+	return &CommonError{msg, code}
 }
 
-func (r *commonError) Error() string {
+func (r *CommonError) Error() string {
 	return r.msg
 }
 
-func (r *commonError) Code() Code {
+func (r *CommonError) Code() Code {
 	return r.code
 }
 
 func IsCommonError(err error) bool {
-	var ce *commonError
+	var ce *CommonError
 	return errors.As(err, &ce)
 }
 
-func GetCommonError(err error) *commonError {
-	var ce *commonError
+func ToCommonError(err error) (*CommonError, bool) {
+	var ce *CommonError
 	if !errors.As(err, &ce) {
-		return nil
+		return nil, false
 	}
 
-	return ce
+	return ce, true
 }
