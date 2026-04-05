@@ -7,14 +7,26 @@ import (
 type CommonError struct {
 	msg  string
 	code Code
+	wrap error
 }
 
 func NewError(msg string, code Code) *CommonError {
-	return &CommonError{msg, code}
+	return &CommonError{msg, code, nil}
+}
+
+func Wrap(msg string, code Code, err error) *CommonError {
+	return &CommonError{msg, code, err}
 }
 
 func (r *CommonError) Error() string {
+	if r.wrap != nil {
+		return r.msg + ": " + r.wrap.Error()
+	}
 	return r.msg
+}
+
+func (r *CommonError) Unwrap() error {
+	return r.wrap
 }
 
 func (r *CommonError) Code() Code {
